@@ -1,0 +1,14 @@
+# Secrets
+.env*
+*.pem
+*.key
+
+# Exports of your saved tabs
+tabby-export*.json
+
+# Packaged extension files
+*.crx
+*.zip
+
+# macOS folder settings
+.DS_Store
