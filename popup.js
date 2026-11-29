@@ -1,7 +1,7 @@
 // POPUP UI — save the current window or tab, close duplicate tabs, and jump to recent snapshots
 // Depends on: lib/urls.js, lib/dates.js, storage/dedup.js, storage/snapshots.js,
 //             lib/domains.js (openTabsBySite), library/model.js, library/tidy-model.js,
-//             library/open.js
+//             library/open.js, storage/store.js
 
 const SITES_SHOWN = 5; // sites listed before "Show all"
 
@@ -16,7 +16,14 @@ let activeTab = null; // the current tab, if it can be saved
 document.addEventListener("DOMContentLoaded", async () => {
   await initTheme();
   setupButtons();
-  await refresh();
+  try {
+    await sealStoredData();
+    await refresh();
+  } catch (err) {
+    console.error("[Tabby] Could not load:", err);
+    document.getElementById("open-summary").textContent =
+      err && err.message ? err.message : "Tabby could not load its saved data.";
+  }
 });
 
 // ── Theme ─────────────────────────────────────────────

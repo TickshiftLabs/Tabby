@@ -21,9 +21,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupTidy();
   renderSettingsFoot();
 
-  await reloadAll();
-  await refreshTidy();
+  try {
+    await sealStoredData();
+    await reloadAll();
+    await refreshTidy();
+  } catch (err) {
+    showLoadError(err);
+  }
 });
+
+// Shown instead of an empty page when the saved data cannot be read, so it
+// is never mistaken for "nothing saved".
+function showLoadError(err) {
+  console.error("[Tabby] Could not load:", err);
+  const message = err && err.message ? err.message : "Tabby could not load its saved data.";
+  document.getElementById("app").classList.add("wide");
+  document.getElementById("detail").innerHTML = `
+    <div class="detail-empty">
+      <p>${escapeHtml(message)}</p>
+      <p>Nothing has been changed or deleted. Reloading the extension from the browser's extensions page may help.</p>
+    </div>`;
+}
 
 // Inline onerror handlers are not allowed on extension pages, so broken
 // favicons are caught here and replaced with the site's initial.

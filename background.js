@@ -5,7 +5,7 @@
 importScripts("lib/urls.js", "lib/domains.js");
 
 // Storage layer
-importScripts("storage/dedup.js", "storage/snapshots.js", "storage/trash.js");
+importScripts("storage/store.js", "storage/dedup.js", "storage/snapshots.js", "storage/trash.js");
 
 // Background modules
 importScripts("library/open.js", "background/actions.js", "background/contextMenu.js", "background/init.js");

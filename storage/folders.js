@@ -8,7 +8,7 @@ function generateFolderId() {
 }
 
 async function getAllFolders() {
-  const result = await chrome.storage.local.get(FOLDERS_KEY);
+  const result = await tabbyStore.get(FOLDERS_KEY);
   return result[FOLDERS_KEY] || [];
 }
 
@@ -24,7 +24,7 @@ async function createFolder(name) {
   };
 
   folders.push(folder);
-  await chrome.storage.local.set({ [FOLDERS_KEY]: folders });
+  await tabbyStore.set({ [FOLDERS_KEY]: folders });
   return folder;
 }
 
@@ -37,7 +37,7 @@ async function renameFolder(folderId, newName) {
   if (!folder) return null;
 
   folder.name = trimmed;
-  await chrome.storage.local.set({ [FOLDERS_KEY]: folders });
+  await tabbyStore.set({ [FOLDERS_KEY]: folders });
   return folder;
 }
 
@@ -47,7 +47,7 @@ async function renameFolder(folderId, newName) {
  *   removed (pass it to restoreFolder to undo), or null if there was no such folder
  */
 async function deleteFolder(folderId) {
-  const result = await chrome.storage.local.get([FOLDERS_KEY, "tabby_snapshots"]);
+  const result = await tabbyStore.get([FOLDERS_KEY, "tabby_snapshots"]);
   const folders = result[FOLDERS_KEY] || [];
   const snapshots = result["tabby_snapshots"] || [];
 
@@ -64,7 +64,7 @@ async function deleteFolder(folderId) {
     }
   }
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [FOLDERS_KEY]: folders,
     tabby_snapshots: snapshots,
   });
@@ -78,7 +78,7 @@ async function deleteFolder(folderId) {
 async function restoreFolder(removed) {
   if (!removed || !removed.folder) return false;
 
-  const result = await chrome.storage.local.get([FOLDERS_KEY, "tabby_snapshots"]);
+  const result = await tabbyStore.get([FOLDERS_KEY, "tabby_snapshots"]);
   const folders = result[FOLDERS_KEY] || [];
   const snapshots = result["tabby_snapshots"] || [];
 
@@ -89,7 +89,7 @@ async function restoreFolder(removed) {
     if (wanted.has(snapshot.id) && !snapshot.folderId) snapshot.folderId = removed.folder.id;
   }
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [FOLDERS_KEY]: folders,
     tabby_snapshots: snapshots,
   });

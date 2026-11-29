@@ -91,7 +91,7 @@ async function handleImportFile(event) {
   const addTrash = plan.trash;
 
   // One write, so an import is all-or-nothing.
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     tabby_snapshots: [...snapshots, ...addSnapshots],
     tabby_folders: [...folders, ...addFolders],
     tabby_trash: [...trash, ...addTrash],

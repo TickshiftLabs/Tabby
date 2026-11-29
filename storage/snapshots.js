@@ -36,7 +36,7 @@ function generateSnapshotName(tabs) {
 }
 
 async function getAllSnapshots() {
-  const result = await chrome.storage.local.get(STORAGE_KEY);
+  const result = await tabbyStore.get(STORAGE_KEY);
   return result[STORAGE_KEY] || [];
 }
 
@@ -76,7 +76,7 @@ async function saveSnapshot(tabs, reason = "") {
   };
 
   existing.push(snapshot);
-  await chrome.storage.local.set({ [STORAGE_KEY]: existing });
+  await tabbyStore.set({ [STORAGE_KEY]: existing });
 
   return snapshot;
 }
@@ -97,7 +97,7 @@ async function updateSnapshot(id, updates) {
     }
   }
 
-  await chrome.storage.local.set({ [STORAGE_KEY]: snapshots });
+  await tabbyStore.set({ [STORAGE_KEY]: snapshots });
   return snapshots[index];
 }
 
@@ -114,7 +114,7 @@ async function moveTabBetweenSnapshots(sourceId, tabIndex, targetId, expectedUrl
     return { success: false };
   }
 
-  const stored = await chrome.storage.local.get([STORAGE_KEY, "tabby_trash"]);
+  const stored = await tabbyStore.get([STORAGE_KEY, "tabby_trash"]);
   const snapshots = stored[STORAGE_KEY] || [];
   const trash = stored.tabby_trash || [];
   const source = snapshots.find((s) => s.id === sourceId);
@@ -149,7 +149,7 @@ async function moveTabBetweenSnapshots(sourceId, tabIndex, targetId, expectedUrl
     target.tabs.push(tab);
   }
 
-  await chrome.storage.local.set({ [STORAGE_KEY]: snapshots, tabby_trash: trash });
+  await tabbyStore.set({ [STORAGE_KEY]: snapshots, tabby_trash: trash });
 
   return {
     success: true,
@@ -166,7 +166,7 @@ async function moveTabBetweenSnapshots(sourceId, tabIndex, targetId, expectedUrl
 async function undoMoveTab(undo) {
   if (!undo || !undo.tab) return false;
 
-  const stored = await chrome.storage.local.get([STORAGE_KEY, "tabby_trash"]);
+  const stored = await tabbyStore.get([STORAGE_KEY, "tabby_trash"]);
   const snapshots = stored[STORAGE_KEY] || [];
   const trash = stored.tabby_trash || [];
   const normalizedUrl = normalizeUrlForDedup(undo.tab.url);
@@ -194,7 +194,7 @@ async function undoMoveTab(undo) {
     }
   }
 
-  await chrome.storage.local.set({ [STORAGE_KEY]: snapshots, tabby_trash: trash });
+  await tabbyStore.set({ [STORAGE_KEY]: snapshots, tabby_trash: trash });
   return true;
 }
 
@@ -212,6 +212,6 @@ async function addTabToSnapshot(snapshotId, tab) {
   }
 
   snapshot.tabs.push(tab);
-  await chrome.storage.local.set({ [STORAGE_KEY]: snapshots });
+  await tabbyStore.set({ [STORAGE_KEY]: snapshots });
   return { success: true };
 }

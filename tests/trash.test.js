@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { loadScripts } = require("./helpers/load");
 
 const load = () =>
-  loadScripts("lib/urls.js", "lib/domains.js", "storage/dedup.js", "storage/snapshots.js", "storage/trash.js");
+  loadScripts("lib/urls.js", "lib/domains.js", "storage/store.js", "storage/dedup.js", "storage/snapshots.js", "storage/trash.js");
 
 test("moveAllSnapshotsToTrash moves every snapshot and keeps existing trash", async () => {
   const ctx = load();

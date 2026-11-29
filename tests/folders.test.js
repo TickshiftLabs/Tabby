@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { loadScripts } = require("./helpers/load");
 
 const load = () =>
-  loadScripts("lib/urls.js", "lib/domains.js", "storage/dedup.js", "storage/snapshots.js", "storage/folders.js");
+  loadScripts("lib/urls.js", "lib/domains.js", "storage/store.js", "storage/dedup.js", "storage/snapshots.js", "storage/folders.js");
 
 test("deleteFolder reports what it removed, so the deletion can be undone", async () => {
   const ctx = load();
@@ -49,7 +49,7 @@ test("restoreFolder leaves a snapshot alone if it was filed elsewhere meanwhile"
   ctx.store.tabby_snapshots = [{ id: "a", folderId: "f1", tabs: [] }];
 
   const removed = await ctx.evaluate('deleteFolder("f1")');
-  ctx.store.tabby_snapshots[0].folderId = "f2";
+  ctx.store.tabby_snapshots = [{ id: "a", folderId: "f2", tabs: [] }];
   await ctx.evaluate(`restoreFolder(${JSON.stringify(removed)})`);
 
   assert.equal(ctx.store.tabby_snapshots[0].folderId, "f2");

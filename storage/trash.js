@@ -4,7 +4,7 @@
 const TRASH_KEY = "tabby_trash";
 
 async function getTrashItems() {
-  const result = await chrome.storage.local.get(TRASH_KEY);
+  const result = await tabbyStore.get(TRASH_KEY);
   return result[TRASH_KEY] || [];
 }
 
@@ -32,7 +32,7 @@ async function moveSnapshotToTrash(snapshotId) {
   const trash = await getTrashItems();
   trash.push(trashedSnapshot);
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [STORAGE_KEY]: snapshots,
     [TRASH_KEY]: trash,
   });
@@ -92,7 +92,7 @@ async function moveTabToTrash(snapshotId, tabIndex, expectedUrl) {
   const trash = await getTrashItems();
   trash.push(trashedTab);
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [STORAGE_KEY]: snapshots,
     [TRASH_KEY]: trash,
   });
@@ -136,7 +136,7 @@ async function restoreFromTrash(trashId) {
   // Remove from trash
   trash.splice(index, 1);
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [STORAGE_KEY]: snapshots,
     [TRASH_KEY]: trash,
   });
@@ -153,13 +153,13 @@ async function permanentlyDeleteFromTrash(trashId) {
   }
 
   trash.splice(index, 1);
-  await chrome.storage.local.set({ [TRASH_KEY]: trash });
+  await tabbyStore.set({ [TRASH_KEY]: trash });
 
   return true;
 }
 
 async function emptyTrash() {
-  await chrome.storage.local.set({ [TRASH_KEY]: [] });
+  await tabbyStore.set({ [TRASH_KEY]: [] });
   return true;
 }
 
@@ -177,7 +177,7 @@ async function moveAllSnapshotsToTrash() {
     trash.push({ ...snapshot, deletedAt, trashType: "snapshot" });
   }
 
-  await chrome.storage.local.set({
+  await tabbyStore.set({
     [STORAGE_KEY]: [],
     [TRASH_KEY]: trash,
   });
@@ -219,7 +219,7 @@ async function undoTabTrash(trashId) {
   }
 
   trash.splice(index, 1);
-  await chrome.storage.local.set({ [STORAGE_KEY]: snapshots, [TRASH_KEY]: trash });
+  await tabbyStore.set({ [STORAGE_KEY]: snapshots, [TRASH_KEY]: trash });
   return true;
 }
 
@@ -245,7 +245,7 @@ async function restoreManyFromTrash(ids) {
   }
 
   if (restored > 0) {
-    await chrome.storage.local.set({ [STORAGE_KEY]: snapshots, [TRASH_KEY]: remaining });
+    await tabbyStore.set({ [STORAGE_KEY]: snapshots, [TRASH_KEY]: remaining });
   }
   return restored;
 }

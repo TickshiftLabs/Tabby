@@ -76,6 +76,13 @@ The screenshots use made-up sample data.
 
 - No backend, no accounts, no cloud sync.
 - All data is stored locally using `chrome.storage.local`.
+- Saved tabs, Trash and folder names are encrypted before they are written, so
+  they are not readable text in the browser's files. Tabby creates the key itself
+  and keeps it in the same storage, with no passphrase. This hides your saved
+  tabs from tools that scan files for web addresses; it is not protection against
+  a program written to find that key.
+- Exports are plain JSON, so you can always read and back up your own data. Keep
+  export files somewhere you trust.
 - The extension requests no host permissions and sends your data nowhere.
 - Site icons shown next to saved tabs are loaded from the addresses your
   browser recorded for them, so displaying a saved tab's icon contacts
@@ -90,7 +97,7 @@ Browser Tabs → Snapshot Engine → Local Storage → Library UI
 Key decisions:
 
 - Local-only storage for transparency and user control
-- JSON data model for inspectability and backups
+- Encrypted at rest, with plain JSON exports for inspection and backups
 - No network access: the extension requests no host permissions
 
 ## Project Structure
@@ -102,7 +109,7 @@ Key decisions:
 ├─ lib/               # Pure helper utilities (urls, domains, dates)
 ├─ library/           # Library page modules (model, render, actions, tidy, settings)
 ├─ site/              # The landing page at tabby.tickshift.dev and its pictures (not part of the extension)
-├─ storage/           # Local storage layer (snapshots, folders, trash)
+├─ storage/           # Local storage layer (encryption, snapshots, folders, trash)
 ├─ tests/             # Node tests for the pure logic and storage layer
 ├─ background.js      # MV3 service worker entry
 ├─ manifest.json      # Extension manifest

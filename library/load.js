@@ -1,5 +1,5 @@
 // DATA LOADING ONLY — reads storage into state, then re-renders
-// Depends on: library/state.js, library/render.js, storage/*
+// Depends on: library/state.js, library/render.js, storage/* (reads go through storage/store.js)
 
 async function reloadAll() {
   const [snapshots, folders, trash] = await Promise.all([
@@ -21,7 +21,7 @@ function setupStorageListener() {
     if (areaName !== "local") return;
     if ("tabby_snapshots" in changes || "tabby_folders" in changes || "tabby_trash" in changes) {
       // Saved pages changed, so what counts as "already saved" may have too.
-      reloadAll().then(refreshTidy);
+      reloadAll().then(refreshTidy).catch(showLoadError);
     }
     if ("tabby_theme" in changes) {
       applyTheme(changes.tabby_theme.newValue);

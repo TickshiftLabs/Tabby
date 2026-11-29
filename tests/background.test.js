@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { loadScripts } = require("./helpers/load");
 
 function load(tabsInWindow = []) {
-  const ctx = loadScripts("lib/urls.js", "lib/domains.js", "storage/dedup.js", "storage/snapshots.js", "background/actions.js");
+  const ctx = loadScripts("lib/urls.js", "lib/domains.js", "storage/store.js", "storage/dedup.js", "storage/snapshots.js", "background/actions.js");
   const badges = [];
   const titles = [];
   ctx.chrome.action = {
@@ -52,4 +52,17 @@ test("saving a window shows a tick and how many tabs were saved", async () => {
   await run("saveThisWindow(1)");
   assert.equal(badges[0], "✓");
   assert.match(titles[0], /Saved 2 tabs/);
+});
+
+test("a right-click save reports it when saved data cannot be read, and changes nothing", async () => {
+  const { ctx, badges, titles, run } = load();
+  await run(`saveThisTab(${JSON.stringify(PAGE)})`);
+  const damaged = { ...ctx.raw.tabby_snapshots, data: "AAAA" + ctx.raw.tabby_snapshots.data.slice(4) };
+  ctx.raw.tabby_snapshots = damaged;
+
+  await run('saveThisTab({ url: "https://b.test/", title: "B", windowId: 1 })');
+
+  assert.equal(badges.at(-1), "!");
+  assert.match(titles.at(-1), /could not read/i);
+  assert.deepEqual(ctx.raw.tabby_snapshots, damaged);
 });
