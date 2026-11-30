@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabby",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Save your open tabs as searchable snapshots and restore them later. Everything stays in your browser.",
   "permissions": ["tabs", "storage", "contextMenus", "tabGroups"],
   "icons": {
