@@ -72,7 +72,8 @@ async function restoreSnapshotWithGroup(snapshot) {
         }
 
         for (const [title, info] of groupsByTitle) {
-          const groupId = await chrome.tabs.group({ tabIds: info.tabIds });
+          // Without the window, Chrome puts the group in the Library's own window.
+          const groupId = await chrome.tabs.group({ tabIds: info.tabIds, createProperties: { windowId: newWindow.id } });
           const updateProps = { title };
           if (info.color) updateProps.color = info.color;
           await chrome.tabGroups.update(groupId, updateProps);
@@ -81,7 +82,7 @@ async function restoreSnapshotWithGroup(snapshot) {
       } else {
         // Fallback: one group per snapshot (legacy behavior)
         const allTabIds = tabIdMap.map((t) => t.tabId);
-        const groupId = await chrome.tabs.group({ tabIds: allTabIds });
+        const groupId = await chrome.tabs.group({ tabIds: allTabIds, createProperties: { windowId: newWindow.id } });
         await chrome.tabGroups.update(groupId, { title: displayName, color: "grey" });
       }
     } catch {
