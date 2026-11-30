@@ -107,11 +107,14 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
 .hero .lede { font-size: clamp(18px, 1.8vw, 21px); color: var(--muted); max-width: 56ch; margin: 0 auto 28px; }
 .hero .cta { justify-content: center; }
 .hero .works-in { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
-/* the film: a quiet link under the buttons, opening on YouTube, so nothing plays on the page */
-.hero .film { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 15px; color: var(--muted); text-decoration: none; transition: color .15s; }
-.hero .film:hover { color: var(--fg); }
-.hero .film svg { width: .62em; height: .62em; fill: currentColor; }
-.hero .film + .works-in { margin-top: 8px; }
+/* the film: a link under the buttons, with a small round play mark so it reads as a link and not as small print.
+   It opens on YouTube, so nothing plays on the page. */
+.hero .film { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 16px; font-weight: 500; color: var(--fg); text-decoration: none; }
+.hero .film .play { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--muted); transition: background .15s, border-color .15s, color .15s; }
+.hero .film .play svg { width: 9px; height: 9px; margin-left: 2px; fill: currentColor; }   /* nudged right: a triangle looks off-centre when centred by its box */
+.hero .film:hover .play { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.hero .film:hover .label { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hero .film + .works-in { margin-top: 22px; }
 .hero-shot { margin-top: clamp(32px, 5vw, 56px); box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .5); }
 
 /* ---------- what it does: six short entries in a grid ---------- */
@@ -202,7 +205,7 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
       <a class="btn primary" href="https://github.com/TickshiftLabs/Tabby" target="_blank" rel="noopener">Get Tabby on GitHub</a>
       <a class="btn ghost" href="#install">How to install</a>
     </div>
-    <a class="film" href="https://www.youtube.com/watch?v=8vyfMGe5Blo" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Watch the 1-minute film</a>
+    <a class="film" href="https://www.youtube.com/watch?v=8vyfMGe5Blo" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 0v10l9-5z"/></svg></span><span class="label">Watch the 1-minute film</span></a>
     <p class="works-in">For Chrome, Brave, Edge and other Chromium browsers</p>
     <img class="shot hero-shot for-light" src="library-light.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
     <img class="shot hero-shot for-dark" src="library-dark.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
