@@ -107,6 +107,11 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
 .hero .lede { font-size: clamp(18px, 1.8vw, 21px); color: var(--muted); max-width: 56ch; margin: 0 auto 28px; }
 .hero .cta { justify-content: center; }
 .hero .works-in { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+/* the film: a quiet link under the buttons, opening on YouTube, so nothing plays on the page */
+.hero .film { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 15px; color: var(--muted); text-decoration: none; transition: color .15s; }
+.hero .film:hover { color: var(--fg); }
+.hero .film svg { width: .62em; height: .62em; fill: currentColor; }
+.hero .film + .works-in { margin-top: 8px; }
 .hero-shot { margin-top: clamp(32px, 5vw, 56px); box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .5); }
 
 /* ---------- what it does: six short entries in a grid ---------- */
@@ -197,6 +202,7 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
       <a class="btn primary" href="https://github.com/TickshiftLabs/Tabby" target="_blank" rel="noopener">Get Tabby on GitHub</a>
       <a class="btn ghost" href="#install">How to install</a>
     </div>
+    <a class="film" href="https://www.youtube.com/watch?v=8vyfMGe5Blo" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Watch the 1-minute film</a>
     <p class="works-in">For Chrome, Brave, Edge and other Chromium browsers</p>
     <img class="shot hero-shot for-light" src="library-light.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
     <img class="shot hero-shot for-dark" src="library-dark.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
