@@ -1,4 +1,8 @@
-# Tabby
+<h1><img src="icons/icon.svg" alt="" width="40" height="40" align="absmiddle">&nbsp;Tabby</h1>
+
+**[tabby.tickshift.dev →](https://tabby.tickshift.dev)** &nbsp;·&nbsp; [Watch the 1-minute film ▶](https://www.youtube.com/watch?v=8vyfMGe5Blo)
+
+![Saving a window of tabs with Tabby, opening it in the Library and searching it](docs/demo.gif)
 
 Tabby is a local-first browser extension that turns open tabs into a calm,
 searchable memory system. It treats tabs as unfinished thinking, not clutter.
