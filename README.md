@@ -2,7 +2,7 @@
 
 **[tabby.tickshift.dev →](https://tabby.tickshift.dev)** &nbsp;·&nbsp; [Watch the 1-minute film ▶](https://www.youtube.com/watch?v=8vyfMGe5Blo)
 
-![Saving a window of tabs with Tabby, opening it in the Library and searching it](docs/demo.gif)
+<picture><source type="image/avif" srcset="docs/demo.avif"><img src="docs/demo.gif" alt="Saving a window of tabs with Tabby, opening it in the Library and searching it"></picture>
 
 Tabby is a local-first browser extension that turns open tabs into a calm,
 searchable memory system. It treats tabs as unfinished thinking, not clutter.
@@ -40,25 +40,25 @@ you saved. Tabby focuses on:
 The Library: places on the left, snapshots in the middle, the selected
 snapshot's tabs on the right.
 
-![The Library in the light theme](site/library-light.jpg)
+<picture><source type="image/avif" srcset="site/library-light.avif"><picture><source type="image/avif" srcset="site/library-light.avif"><img src="site/library-light.jpg" alt="The Library in the light theme"></picture></picture>
 
-![The Library in the dark theme](site/library-dark.jpg)
+<picture><source type="image/avif" srcset="site/library-dark.avif"><picture><source type="image/avif" srcset="site/library-dark.avif"><img src="site/library-dark.jpg" alt="The Library in the dark theme"></picture></picture>
 
 The popup: save the current window or tab, and see which sites your open
 tabs belong to.
 
 <p>
-  <img src="site/popup-light.jpg" alt="The popup in the light theme" width="320">
-  <img src="site/popup-dark.jpg" alt="The popup in the dark theme" width="320">
+  <picture><source type="image/avif" srcset="site/popup-light.avif"><img src="site/popup-light.jpg" alt="The popup in the light theme" width="320"></picture>
+  <picture><source type="image/avif" srcset="site/popup-dark.avif"><img src="site/popup-dark.jpg" alt="The popup in the dark theme" width="320"></picture>
 </p>
 
 Search across every saved tab by title, site or address.
 
-![Searching saved tabs](site/search.jpg)
+<picture><source type="image/avif" srcset="site/search.avif"><picture><source type="image/avif" srcset="site/search.avif"><img src="site/search.jpg" alt="Searching saved tabs"></picture></picture>
 
 Tidy up: close open tabs that are already saved, or open more than once.
 
-![Tidy up](site/tidy-up.jpg)
+<picture><source type="image/avif" srcset="site/tidy-up.avif"><picture><source type="image/avif" srcset="site/tidy-up.avif"><img src="site/tidy-up.jpg" alt="Tidy up"></picture></picture>
 
 The screenshots use made-up sample data.
 

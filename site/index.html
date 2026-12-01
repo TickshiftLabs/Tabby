@@ -95,6 +95,10 @@ section { border-top: 1px solid var(--line); padding-block: clamp(44px, 7vw, 84p
 .btn.primary:hover { opacity: .86; }
 .btn.ghost { border-color: var(--line); color: var(--fg); background: var(--surface); }
 .btn.ghost:hover { border-color: var(--muted); }
+/* screenshots offer an AVIF first and fall back to the JPEG; the <picture> makes no box of its own, so every rule
+   written for the image still lays it out as before, and its <source> stays out of the panels' grids */
+picture { display: contents; }
+picture > source { display: none; }
 .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 /* One screenshot per theme: only the one that matches the page is shown. */
 .for-dark, :root[data-theme="dark"] .for-light { display: none; }
@@ -207,8 +211,8 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
     </div>
     <a class="film" href="https://www.youtube.com/watch?v=8vyfMGe5Blo" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 0v10l9-5z"/></svg></span><span class="label">Watch the 1-minute film</span></a>
     <p class="works-in">For Chrome, Brave, Edge and other Chromium browsers</p>
-    <img class="shot hero-shot for-light" src="library-light.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
-    <img class="shot hero-shot for-dark" src="library-dark.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right">
+    <picture><source type="image/avif" srcset="library-light.avif"><img class="shot hero-shot for-light" src="library-light.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right"></picture>
+    <picture><source type="image/avif" srcset="library-dark.avif"><img class="shot hero-shot for-dark" src="library-dark.jpg" width="1600" height="1000" alt="Tabby's library: folders on the left, a list of saved snapshots in the middle, and the tabs of the selected snapshot grouped by site on the right"></picture>
   </div>
 
   <section>
@@ -226,8 +230,8 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
 
       <div class="look">
         <div class="pic panel">
-          <img class="shot for-light" src="popup-light.jpg" width="680" height="1300" loading="lazy" alt="Tabby's popup: a large Save this window button, a note that two pages are open more than once, a list of open tabs by site, and recently saved snapshots">
-          <img class="shot for-dark" src="popup-dark.jpg" width="680" height="1300" loading="lazy" alt="Tabby's popup: a large Save this window button, a note that two pages are open more than once, a list of open tabs by site, and recently saved snapshots">
+          <picture><source type="image/avif" srcset="popup-light.avif"><img class="shot for-light" src="popup-light.jpg" width="680" height="1300" loading="lazy" alt="Tabby's popup: a large Save this window button, a note that two pages are open more than once, a list of open tabs by site, and recently saved snapshots"></picture>
+          <picture><source type="image/avif" srcset="popup-dark.avif"><img class="shot for-dark" src="popup-dark.jpg" width="680" height="1300" loading="lazy" alt="Tabby's popup: a large Save this window button, a note that two pages are open more than once, a list of open tabs by site, and recently saved snapshots"></picture>
         </div>
         <div>
           <span class="tag">The popup</span>
@@ -236,7 +240,7 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
         </div>
       </div>
       <div class="look flip">
-        <div class="pic"><img class="shot" src="search.jpg" width="1600" height="1000" loading="lazy" alt="Searching for github in Tabby: two snapshots match, and the matching tabs are listed with the search word highlighted"></div>
+        <div class="pic"><picture><source type="image/avif" srcset="search.avif"><img class="shot" src="search.jpg" width="1600" height="1000" loading="lazy" alt="Searching for github in Tabby: two snapshots match, and the matching tabs are listed with the search word highlighted"></picture></div>
         <div>
           <span class="tag">Search</span>
           <h3>Find the tab, not the day you saved it</h3>
@@ -244,7 +248,7 @@ h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; margin: 16px auto 20px; 
         </div>
       </div>
       <div class="look">
-        <div class="pic"><img class="shot" src="tidy-up.jpg" width="1600" height="875" loading="lazy" alt="Tabby's Tidy up page: nine open tabs are already saved and safe to close, and two pages are open more than once"></div>
+        <div class="pic"><picture><source type="image/avif" srcset="tidy-up.avif"><img class="shot" src="tidy-up.jpg" width="1600" height="875" loading="lazy" alt="Tabby's Tidy up page: nine open tabs are already saved and safe to close, and two pages are open more than once"></picture></div>
         <div>
           <span class="tag">Tidy up</span>
           <h3>Close what you no longer need open</h3>
