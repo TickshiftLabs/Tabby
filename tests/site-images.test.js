@@ -1,7 +1,7 @@
 // The landing page (site/) and the README offer every screenshot and the demo animation as AVIF first, keeping the
 // JPEG or GIF as the fallback: browsers that read AVIF (all current ones) get the much smaller file.
 // The share picture (og.png) and the icon are left alone: link previews and icons need their formats.
-// Make the AVIF versions with:  python3 scripts/make-avif.py
+// Each AVIF is made from its original and committed beside it.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync, existsSync } = require("node:fs");
